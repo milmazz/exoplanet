@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [unreleased]
 
+### Added
+
+- `CODE_OF_CONDUCT.md` based on the Contributor Covenant v2.1. Enforcement
+  reports go through the private channel in `SECURITY.md`. (#24)
+
 ### Changed
 
 - Default sanitizer scheme allowlist now includes `tel:`, so phone-number
