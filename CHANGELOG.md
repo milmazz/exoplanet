@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [unreleased]
 
+### Changed
+
+- Default sanitizer scheme allowlist now includes `tel:`, so phone-number
+  links (`<a href="tel:+1...">`) survive sanitization. The other allowed
+  schemes (`http`, `https`, `mailto`) are unchanged. (#24)
+
 ## [0.6.0] - 2026-06-13
 
 ### Added

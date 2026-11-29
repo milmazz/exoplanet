@@ -477,16 +477,18 @@ defmodule Exoplanet.FiltersTest do
       refute result.body =~ "data:"
     end
 
-    test "keeps http/https/mailto and relative URLs" do
+    test "keeps http/https/mailto/tel and relative URLs" do
       body =
         ~s(<a href="https://e/a">a</a><a href="http://e/b">b</a>) <>
-          ~s(<a href="mailto:x@e.com">c</a><a href="/relative">d</a>)
+          ~s(<a href="mailto:x@e.com">c</a><a href="tel:+15551234567">d</a>) <>
+          ~s(<a href="/relative">e</a>)
 
       post = post(body: body)
       [result] = Filters.apply([post], filters(sanitize_html: true))
       assert result.body =~ ~s(href="https://e/a")
       assert result.body =~ ~s(href="http://e/b")
       assert result.body =~ ~s(href="mailto:x@e.com")
+      assert result.body =~ ~s(href="tel:+15551234567")
       assert result.body =~ ~s(href="/relative")
     end
 
