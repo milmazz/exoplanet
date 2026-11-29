@@ -7,7 +7,7 @@ defmodule Exoplanet.Filters do
   in `drop_tags`, the attributes listed in `drop_attrs`, every `on*` event
   handler attribute, and any URL-bearing attribute (`href`, `src`, `srcset`,
   `action`, `formaction`, `poster`, `xlink:href`) whose URL
-  scheme is not `http`, `https`, or `mailto` (relative URLs are kept).
+  scheme is not `http`, `https`, `mailto`, or `tel` (relative URLs are kept).
   It is a defense-in-depth measure for feed content, not a guarantee — if
   you render feed HTML in a security-sensitive context, consider pairing it
   with a dedicated sanitizer such as `html_sanitize_ex`.
@@ -44,7 +44,7 @@ defmodule Exoplanet.Filters do
 
   # URL-bearing attributes subject to the scheme allowlist when sanitizing.
   @url_attrs ~w(href src srcset action formaction poster xlink:href)
-  @allowed_schemes ~w(http https mailto)
+  @allowed_schemes ~w(http https mailto tel)
 
   # Default dropped tags. Beyond the classic script-bearing elements, the SVG
   # SMIL animation elements (`animate`, `set`, `animateTransform`,
