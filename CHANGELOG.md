@@ -7,16 +7,30 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [unreleased]
 
+## [0.7.0] - 2026-11-29
+
 ### Added
 
 - `CODE_OF_CONDUCT.md` based on the Contributor Covenant v2.1. Enforcement
-  reports go through the private channel in `SECURITY.md`. (#24)
+  reports go through the private channel already documented in
+  `SECURITY.md`, so maintainers don't maintain a second disclosure
+  address. (#33)
 
 ### Changed
 
-- Default sanitizer scheme allowlist now includes `tel:`, so phone-number
-  links (`<a href="tel:+1...">`) survive sanitization. The other allowed
-  schemes (`http`, `https`, `mailto`) are unchanged. (#24)
+- The default sanitizer's URL-scheme allowlist now accepts `tel:` in
+  addition to `http`, `https`, and `mailto`. `tel:` URIs (RFC 3966) are a
+  passive handoff to the dialer with no script-execution path, so they
+  carry the same safety profile as `mailto:` and are common in author
+  bios and contact blocks. Every other non-allowlisted scheme is still
+  stripped. (#32)
+- Dependency refresh: `req` 0.5.17 → 0.7.5, `ex_doc` 0.40.1 → 0.40.5,
+  `lazy_html` 0.1.11 → 0.1.16, and transitive bumps (`finch`, `mint`,
+  `hpax`, `plug_crypto`, `nimble_options`, `nimble_pool`, `plug`,
+  `telemetry`, `makeup`, `makeup_erlang`, `earmark_parser`, `jason`,
+  `elixir_make`, `fine`). Several of the transitive bumps resolve
+  published CVEs (`mint`, `hpax`, `plug_crypto`). No public API
+  changes. (#31)
 
 ## [0.6.0] - 2026-06-13
 
@@ -259,7 +273,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Initial release.
 
-[unreleased]: https://github.com/milmazz/exoplanet/compare/v0.6.0...HEAD
+[unreleased]: https://github.com/milmazz/exoplanet/compare/v0.7.0...HEAD
+[0.7.0]: https://github.com/milmazz/exoplanet/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/milmazz/exoplanet/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/milmazz/exoplanet/compare/v0.4.1...v0.5.0
 [0.4.1]: https://github.com/milmazz/exoplanet/compare/v0.4.0...v0.4.1
