@@ -4,6 +4,12 @@ Thanks for your interest in improving Exoplanet! This document explains how
 to set up a development environment, run the checks that CI runs, and get a
 change merged.
 
+## Code of conduct
+
+This project follows the [Contributor Covenant](CODE_OF_CONDUCT.md). By
+participating you agree to abide by its terms. Report unacceptable behavior
+through the private channel described in [SECURITY.md](SECURITY.md).
+
 ## Getting started
 
 You need Elixir `~> 1.17` and a compatible OTP release (CI tests Elixir

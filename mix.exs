@@ -54,7 +54,13 @@ defmodule Exoplanet.MixProject do
     [
       main: "readme",
       source_ref: "v#{@version}",
-      extras: ["README.md", "CHANGELOG.md", "CONTRIBUTING.md"],
+      extras: [
+        "README.md",
+        "CHANGELOG.md",
+        "CONTRIBUTING.md",
+        "CODE_OF_CONDUCT.md",
+        "SECURITY.md"
+      ],
       # Private modules referenced from the changelog and contributing guide.
       skip_code_autolink_to: [
         "Exoplanet.Fetcher",
@@ -82,7 +88,8 @@ defmodule Exoplanet.MixProject do
     [
       licenses: ["Apache-2.0"],
       maintainers: ["Milton Mazzarri"],
-      files: ~w(lib example mix.exs README.md CHANGELOG.md CONTRIBUTING.md LICENSE),
+      files:
+        ~w(lib example mix.exs README.md CHANGELOG.md CONTRIBUTING.md CODE_OF_CONDUCT.md SECURITY.md LICENSE),
       links: %{"GitHub" => "https://github.com/milmazz/exoplanet"}
     ]
   end
